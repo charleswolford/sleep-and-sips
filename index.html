@@ -290,6 +290,26 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
       <div class="fi-legend" id="pumptime-legend"></div>
       <div class="fi-chart dash-skeleton" id="pumptime" data-source="pumping"></div>
     </div>
+    <div class="fi-card" style="--sec: var(--fi-plum)">
+      <h3 class="fi-h3" id="pumpdaily-title">Breast milk pumped each day, ml</h3>
+      <details class="fi-more">
+        <summary>How to read this</summary>
+        <p class="fi-note">One bar per day from the first logged pump, showing the total pumped that day with no weekly averaging. Use All days, One week or One day, with the date and arrows, to look at a shorter period. Days with no pumping logged show as gaps. Tap a day to see the number of sessions and the time spent pumping. The day of the export is only partly logged, so it is faded.</p>
+      </details>
+      <div class="fi-rhythm-ctl" id="pump-ctl">
+        <div class="fi-seg" role="group" aria-label="How much to show">
+          <button class="fi-btn" type="button" data-range="all" aria-pressed="true">All days</button>
+          <button class="fi-btn" type="button" data-range="week" aria-pressed="false">One week</button>
+          <button class="fi-btn" type="button" data-range="day" aria-pressed="false">One day</button>
+        </div>
+        <div class="fi-datenav" id="pump-datenav" hidden>
+          <button class="fi-navbtn" type="button" id="pump-prev" aria-label="Previous">&#8249;</button>
+          <input class="fi-date" type="date" id="pump-date" aria-label="Date to show">
+          <button class="fi-navbtn" type="button" id="pump-next" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+      <div class="fi-chart dash-skeleton" id="pumpdaily" data-source="pump_daily"></div>
+    </div>
   </section>
 
   <section class="fi-sec" id="rhythm-sec" style="--sec: var(--fi-blue)">
@@ -891,6 +911,20 @@ dash.calc('pumping', {
   }
 });
 
+dash.calc('pump_daily', {
+  title: 'Breast milk pumped each day',
+  description: 'One row per day from the first logged pump to the export: breast milk pumped in ml, pump sessions, and minutes spent pumping. Not averaged by week. The export day is partial.',
+  inputs: ['events', 'daily'],
+  fn: (events, daily) => {
+    const pumps = events.filter(e => e.type === 'Pump');
+    if (!pumps.length) return [];
+    const first = pumps[0].day, by = {};
+    daily.filter(d => d.day >= first).forEach(d => { by[d.day] = { day: d.day, ml: 0, sessions: 0, minutes: 0, partial: !!d.partial }; });
+    pumps.forEach(e => { const r = by[e.day]; if (!r) return; r.ml += e.pump_ml; r.sessions += 1; r.minutes += e.pump_min; });
+    return Object.values(by).map(r => ({ ...r, ml: Math.round(r.ml), minutes: Math.round(r.minutes) }));
+  }
+});
+
 dash.calc('nappies', {
   title: 'Nappies per day',
   description: 'One row per day from birth to the export: wet, dirty, wet and dirty, and dry nappies. The birth day and the export day are partial.',
@@ -1110,7 +1144,7 @@ function stackBars(box, cfg) {
     svg.append('g').selectAll('rect').data(layer).join('rect')
       .attr('x', d => x(d.data.x) + off).attr('width', bw)
       .attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])))
-      .attr('rx', layers.length === 1 ? 4 : 1.5)
+      .attr('rx', layers.length === 1 ? Math.min(4, bw / 4) : 1.5)
       .attr('fill', d => cfg.colorFor ? cfg.colorFor(d.data, cfg.keys[i]) : cfg.keys[i].color)
       .attr('opacity', d => (cfg.opacityFor ? cfg.opacityFor(d.data) : 1) * (cfg.layerOpacity ? cfg.layerOpacity[i] : 1));
   });
@@ -1388,6 +1422,9 @@ function drawAll() {
       tipLines: d => (d.bar != null ? [{ color: PAL.plum, name: 'Pumping', value: `${fmtInt(d.bar)} min a day` }] : []).concat(d.bar2 ? [{ color: GREY, name: 'Breastfeeding', value: `${fmtInt(d.bar2)} min a day` }] : []).concat(d.line != null ? [{ color: PAL.green, name: 'Milk pumped', value: `${fmtInt(d.line)} ml a day` }, { name: 'Sessions', value: `${fmt1(d.s)} a day` }] : []).concat(d.m ? [{ name: 'Typical session', value: `${d.m} min` }] : []).concat(d.days < 7 ? [{ name: 'Based on', value: `${d.days} full days` }] : [])
     });
   }
+
+  // Breast milk pumped each day
+  drawPumpDaily();
 
   // 2. Rhythm
   legend('rhythm-legend', [{ name: 'Asleep', color: PAL.blue }, { name: 'Bottle', color: PAL.orange }, { name: 'Breastfeed', color: PAL.pink }, { name: 'Sleep log looks incomplete', color: 'var(--cds-chart-status-critical)' }]);
@@ -1758,6 +1795,25 @@ function drawNappies() {
   }
 }
 setupRange('nappy', 'week', drawNappies);
+
+// Breast milk pumped each day, not averaged by week
+function drawPumpDaily() {
+  const pd = document.getElementById('pumpdaily');
+  if (!pd || !setState(pd, ['pump_daily'])) return;
+  const all = rowsOf('pump_daily');
+  const days = new Set(rangeDays('pump', all.map(d => d.day), lastFullDay(all)));
+  const span = RANGES.pump.span;
+  const r = all.filter(d => days.has(d.day)).map(d => ({ x: d.day, ml: d.ml, s: d.sessions, m: d.minutes, partial: d.partial }));
+  stackBars(pd, {
+    data: r, keys: [{ key: 'ml', name: 'Pumped', color: PAL.plum }], height: 220,
+    yFmt: v => `${fmtInt(v)}`, xFmt: span === 'all' ? (v => fmtDay(pday(v))) : (v => fmtWeekday(pday(v))),
+    emptyText: 'No pumping logged on this date',
+    opacityFor: d => d.partial ? 0.4 : 1,
+    tipTitle: d => fmtDayLong(pday(d.x)) + (d.partial ? ', partly logged' : ''),
+    tipLines: d => [{ color: PAL.plum, name: 'Pumped', value: `${fmtInt(d.ml)} ml` }, { name: 'Sessions', value: String(d.s) }].concat(d.m ? [{ name: 'Time pumping', value: `${fmtInt(d.m)} min` }] : [])
+  });
+}
+setupRange('pump', 'all', drawPumpDaily);
 
 dash.onData(drawAll);
 </script>
