@@ -178,12 +178,14 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
 .wr-tap button { border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .wr-tap .wr-back { flex: 0 0 30%; } .wr-tap .wr-next { flex: 1; }
 .wr-slide { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
-  padding: calc(env(safe-area-inset-top, 0px) + 70px) 26px calc(env(safe-area-inset-bottom, 0px) + 34px); pointer-events: none; }
-.wr-who { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 74px); left: 26px; right: 26px; display: flex; align-items: center; gap: 14px; }
+  padding: calc(env(safe-area-inset-top, 0px) + 74px) 26px calc(env(safe-area-inset-bottom, 0px) + 34px); pointer-events: none; overflow: hidden; }
+.wr-who { display: flex; align-items: center; gap: 14px; margin-bottom: auto; }
 .wr-who b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; line-height: 1; }
 .wr-who span { display: block; letter-spacing: .14em; font-size: 12px; font-weight: 700; opacity: .75; margin-top: 6px; text-transform: uppercase; }
-.wr-pip { position: absolute; right: 10px; top: 30%; width: 62%; opacity: .95; }
-.wr-pip svg { width: 100%; height: auto; }
+.wr-pip { align-self: flex-end; width: min(62%, 270px); margin: 0 -10px 6px 0; flex: 0 0 auto; }
+.wr-pip svg { display: block; width: 100%; height: auto; max-height: 20vh; }
+@media (max-height: 620px) { .wr-pip svg { max-height: 12vh; } }
+@media (max-height: 600px) { .wr-pip { display: none; } .wr-slide { gap: 6px; } .wr-card { padding: 9px 12px; } .wr-card b { font-size: 19px; } }
 .wr-kicker { letter-spacing: .16em; font-size: 13px; font-weight: 700; text-transform: uppercase; color: color-mix(in srgb, var(--sec) 45%, #fff); }
 .wr-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(64px, 22vw, 108px); line-height: .95; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--sec) 40%, #fff); }
 .wr-big.wr-mid { font-size: clamp(52px, 16vw, 80px); }
@@ -2103,10 +2105,8 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
     const w = STORE.weight; let doubled = null;
     if (w.length > 1) { const target = w[0].weight_kg * 2; for (let i = 1; i < w.length; i++) { const a = w[i - 1], c = w[i];
       if (a.weight_kg < target && c.weight_kg >= target) { const ta = Date.parse(a.date), tc = Date.parse(c.date); doubled = { t: ta + (tc - ta) * (target - a.weight_kg) / (c.weight_kg - a.weight_kg), from: w[0].weight_kg, to: target }; break; } } }
-    // Baby firsts logged in Nara
-    const babyFirsts = STORE.nara.filter(r => r.Type === 'Baby First' && r['[Baby First] Baby First']).map(r => ({ what: String(r['[Baby First] Baby First']), day: String(r['Start Date/time']).slice(0, 10) }));
     return { name: window.BABY_NAME || 'The baby', months, birth, last, weeksOld, early, now, bigBottle, bigDay, bigPump, firsts, bedEarly, bedNow, evenings: evenings.length,
-      shareEarly, shareNow, doubled, babyFirsts, entries: ev.length };
+      shareEarly, shareNow, doubled, entries: ev.length };
   }
   const card = (label, value, small, wide) => `<div class="wr-card${wide ? ' wide' : ''}"><span>${label}</span><b>${value}</b>${small ? `<small>${small}</small>` : ''}</div>`;
   function slides(S) {
@@ -2114,7 +2114,7 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
     const day = t => longDay(new Date(t)), age = t => `${S.weeksOld(t)} weeks old`;
     const list = [];
     list.push({ sec: '#7d3c98', pip: 'magnify', intro: true, kicker: 'The story so far', big: '', what: 'What the totals don\u2019t show',
-      line: `Patterns, records and firsts from ${he}\u2019s first ${S.months} months, worked out from every entry up to ${shortDay(new Date(S.last))}.`, cards: '' });
+      line: `Patterns, records and milestones from ${he}\u2019s first ${S.months} months, worked out from every entry up to ${shortDay(new Date(S.last))}.`, cards: '' });
     if (S.early && S.now) list.push({ sec: '#ea7a17', pip: 'bottle', kicker: 'Then and now', big: `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`, mid: true, what: 'feeds a day',
       line: 'His first full week compared with the latest one.',
       cards: card('Time between feeds', `${gapTxt(S.early.gap)} \u2192 ${gapTxt(S.now.gap)}`, 'Typical (median) gap', true) + (S.early.bottle && S.now.bottle ? card('Average bottle', `${n0(Math.round(S.early.bottle))} \u2192 ${n0(Math.round(S.now.bottle))} ml`, 'Early weeks also had direct breastfeeds') : '') });
@@ -2133,8 +2133,6 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
       cards: card('First 4 weeks of sleep logs', `${Math.round(S.shareEarly)}%`) });
     if (S.doubled) list.push({ sec: '#d9432b', pip: 'tape', kicker: 'Growing', big: 'Doubled', mid: true, what: 'his birth weight',
       line: `From ${n1(S.doubled.from)} kg to ${n1(S.doubled.to)} kg, around ${day(S.doubled.t)}, at about ${age(S.doubled.t)}. Worked out between the two weigh-ins either side.`, cards: '' });
-    if (S.babyFirsts.length) list.push({ sec: '#d24f86', pip: 'hero', kicker: 'Firsts', big: '', what: S.babyFirsts.length === 1 ? 'A first worth logging' : 'Firsts worth logging',
-      line: 'From the firsts logged in Nara.', cards: S.babyFirsts.slice(0, 6).map(f => card(esc(f.what), shortDay(new Date(f.day)), age(Date.parse(f.day)))).join('') });
     list.push({ sec: '#ea7a17', pip: 'hero', kicker: `${S.months} months of ${he}`, big: '', what: 'The story so far',
       line: `Data up to ${day(S.last)}. Load a newer export to update it.`,
       grid: [S.early && S.now ? ['Feeds a day', `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`] : null, S.bigBottle ? ['Biggest bottle', `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`] : null,
