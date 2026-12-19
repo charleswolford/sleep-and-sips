@@ -155,6 +155,50 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
 .fi-table .fi-num { text-align: right; }
 [data-dash-source-state=empty] { color: transparent; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+
+/* Story so far */
+.wr-open { align-self: flex-start; display: inline-flex; align-items: center; gap: .6em; padding: .7em 1.1em .7em .8em; border-radius: 999px; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; color: #fff; background: linear-gradient(100deg, var(--fi-plum), var(--fi-orange)); box-shadow: 0 2px 0 rgba(0,0,0,.12); -webkit-tap-highlight-color: transparent; }
+.wr-open .wr-play { width: 1.6em; height: 1.6em; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; }
+.wr-open .wr-play::before { content: ''; border-left: .55em solid #fff; border-top: .35em solid transparent; border-bottom: .35em solid transparent; margin-left: .15em; }
+.wr { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10,8,5,.72); }
+.wr[hidden] { display: none; }
+.wr-frame { position: relative; width: 100%; height: 100%; max-width: 460px; max-height: 900px; overflow: hidden; color: #f6efe0;
+  background: color-mix(in srgb, var(--sec, #7d3c98) 26%, #14110c); transition: background .35s; font-family: var(--font-anthropic-sans);
+  -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+@media (min-width: 520px) { .wr-frame { height: min(860px, 94vh); border-radius: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.45); } }
+.wr-frame::before, .wr-frame::after { content: ''; position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--sec, #7d3c98) 30%, transparent); pointer-events: none; transition: background .35s; }
+.wr-frame::before { width: 70%; aspect-ratio: 1; right: -22%; top: 6%; }
+.wr-frame::after { width: 38%; aspect-ratio: 1; left: -16%; bottom: 26%; opacity: .6; }
+.wr-bars { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 16px; right: 16px; display: flex; gap: 5px; }
+.wr-bars i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
+.wr-bars i.on { background: rgba(255,255,255,.9); }
+.wr-close { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 30px); right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #fff; cursor: pointer; font-size: 30px; line-height: 1; }
+.wr-tap { position: absolute; z-index: 2; inset: 0; display: flex; }
+.wr-tap button { border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wr-tap .wr-back { flex: 0 0 30%; } .wr-tap .wr-next { flex: 1; }
+.wr-slide { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 70px) 26px calc(env(safe-area-inset-bottom, 0px) + 34px); pointer-events: none; }
+.wr-who { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 74px); left: 26px; right: 26px; display: flex; align-items: center; gap: 14px; }
+.wr-who b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; line-height: 1; }
+.wr-who span { display: block; letter-spacing: .14em; font-size: 12px; font-weight: 700; opacity: .75; margin-top: 6px; text-transform: uppercase; }
+.wr-pip { position: absolute; right: 10px; top: 30%; width: 62%; opacity: .95; }
+.wr-pip svg { width: 100%; height: auto; }
+.wr-kicker { letter-spacing: .16em; font-size: 13px; font-weight: 700; text-transform: uppercase; color: color-mix(in srgb, var(--sec) 45%, #fff); }
+.wr-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(64px, 22vw, 108px); line-height: .95; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--sec) 40%, #fff); }
+.wr-big.wr-mid { font-size: clamp(52px, 16vw, 80px); }
+.wr-what { font-family: var(--font-anthropic-serif); font-size: clamp(26px, 7.5vw, 36px); line-height: 1.1; }
+.wr-line { margin: 2px 0 6px; font-size: 16px; line-height: 1.45; opacity: .8; max-width: 30em; }
+.wr-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wr-card { background: rgba(255,255,255,.08); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+.wr-card.wide { grid-column: span 2; }
+.wr-card span { display: block; font-size: 13px; opacity: .75; }
+.wr-card b { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 22px; margin-top: 4px; line-height: 1.15; }
+.wr-card small { display: block; font-size: 12.5px; opacity: .7; margin-top: 3px; line-height: 1.35; }
+.wr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wr-hint { position: absolute; z-index: 3; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); left: 0; right: 0; text-align: center; font-size: 12px; opacity: .5; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .wr-slide.in > * { animation: wr-up .45s ease both; } .wr-slide.in > *:nth-child(2) { animation-delay: .05s; } .wr-slide.in > *:nth-child(3) { animation-delay: .1s; } .wr-slide.in > *:nth-child(4) { animation-delay: .15s; } .wr-slide.in > *:nth-child(n+5) { animation-delay: .2s; } }
+@keyframes wr-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -182,6 +226,7 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
       <div class="pip-slot pip-hero" data-pip="hero"></div>
     </div>
     <p class="fi-take" id="takeaway">Over the last 7 full days, <span data-named="{name}">the baby</span> drank on average <b><span data-source="headline" data-where="metric=total_ml" data-field="value" class="dash-skeleton">-</span> ml</b> of milk a day, <b><span data-source="headline" data-where="metric=breast_milk_share" data-field="value" class="dash-skeleton">-</span>%</b> of it breast milk. His longest single sleep averaged <b><span data-source="headline" data-where="metric=longest_sleep_h" data-field="value" class="dash-skeleton">-</span> hours</b>. Compared with the 7 days before, formula changed by <span data-source="headline" data-where="metric=formula_ml" data-field="change" class="dash-skeleton">-</span> ml a day (to <span data-source="headline" data-where="metric=formula_ml" data-field="value" class="dash-skeleton">-</span> ml) and pumping by <span data-source="headline" data-where="metric=pump_ml" data-field="change" class="dash-skeleton">-</span> ml a day (to <span data-source="headline" data-where="metric=pump_ml" data-field="value" class="dash-skeleton">-</span> ml).</p>
+    <button class="wr-open" type="button" id="wr-open"><span class="wr-play" aria-hidden="true"></span><span data-named="{name}'s story so far">The story so far</span></button>
     <div class="fi-strip" aria-hidden="true"></div>
   </header>
 
@@ -1998,6 +2043,145 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
   });
   if (mq && mq.addEventListener) mq.addEventListener('change', sync);
   sync();
+})();
+</script>
+<div class="wr" id="wr" hidden role="dialog" aria-modal="true" aria-label="Story so far">
+  <div class="wr-frame" id="wr-frame">
+    <div class="wr-bars" id="wr-bars"></div>
+    <button class="wr-close" type="button" id="wr-close" aria-label="Close">&times;</button>
+    <div class="wr-slide" id="wr-slide" aria-live="polite"></div>
+    <div class="wr-tap"><button class="wr-back" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button></div>
+    <div class="wr-hint" id="wr-hint">Tap to continue</div>
+  </div>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const wr = $('wr'), frame = $('wr-frame'), slideEl = $('wr-slide'), bars = $('wr-bars'), hint = $('wr-hint');
+  const n0 = d3.format(','), n1 = d3.format(',.1f');
+  const longDay = d3.utcFormat('%A %-d %B'), hm = d3.utcFormat('%H:%M'), shortDay = d3.utcFormat('%-d %B');
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hrs = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; };
+  const clock = h => { h = ((h % 24) + 24) % 24; let H = Math.floor(h), M = Math.round((h - H) * 60); if (M === 60) { H = (H + 1) % 24; M = 0; } return `${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}`; };
+  const gapTxt = h => { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m} min`; };
+  const median = v => v.length ? d3.median(v) : null;
+  function stats() {
+    const ev = STORE.events, feeds = STORE.feeds, daily = STORE.daily, prof = STORE.profile[0];
+    const full = daily.filter(d => !d.partial);
+    const birth = Date.parse(prof.birth_date), last = Date.parse(prof.last_logged_day);
+    const b = new Date(birth), l = new Date(last);
+    let months = (l.getUTCFullYear() - b.getUTCFullYear()) * 12 + l.getUTCMonth() - b.getUTCMonth(); if (l.getUTCDate() < b.getUTCDate()) months -= 1;
+    const weeksOld = t => Math.floor((t - birth) / 864e5 / 7);
+    // Then and now: first 7 full days against the last 7
+    const span = days => { const set = new Set(days.map(d => d.day)); const fs = feeds.filter(f => set.has(f.day));
+      const bottles = fs.filter(f => f.type === 'Bottle Feed').map(f => f.bm_ml + f.formula_ml + f.other_ml).filter(v => v > 0);
+      const gaps = []; for (let i = 1; i < fs.length; i++) gaps.push((fs[i].start - fs[i - 1].start) / 36e5);
+      return { feeds: fs.length / days.length, bottle: bottles.length ? d3.mean(bottles) : null, gap: median(gaps) }; };
+    const early = full.length >= 21 ? span(full.slice(0, 7)) : null, now = full.length >= 21 ? span(full.slice(-7)) : null;
+    // Records
+    const bottles = feeds.filter(f => f.type === 'Bottle Feed');
+    const bigBottle = bottles.length ? bottles.reduce((m, f) => (f.bm_ml + f.formula_ml + f.other_ml) > (m.bm_ml + m.formula_ml + m.other_ml) ? f : m) : null;
+    const bigDay = full.length ? full.reduce((m, d) => d.total_ml > m.total_ml ? d : m) : null;
+    const pumps = ev.filter(e => e.type === 'Pump' && e.pump_ml > 0);
+    const bigPump = pumps.length ? pumps.reduce((m, e) => e.pump_ml > m.pump_ml ? e : m) : null;
+    // Sleep milestones: the first single sleep of 3, 4, 5... hours
+    const sleeps = ev.filter(e => e.type === 'Sleep' && e.sleep_h > 0);
+    const firsts = [];
+    for (let h = 3; h <= 12; h++) { const s = sleeps.find(e => e.sleep_h >= h); if (!s) break; firsts.push({ h, start: s.start }); }
+    // Bedtime: first sleep of 2 hours or more starting 17:00 to 23:59, per evening
+    const okDays = new Set(daily.filter(d => d.sleep_complete).map(d => d.day));
+    const evenings = d3.rollups(sleeps.filter(e => e.hour >= 17 && e.sleep_h >= 2 && okDays.has(e.day)), v => d3.min(v, e => e.hour + new Date(e.start).getUTCMinutes() / 60), e => e.day).sort((a, c) => a[0] < c[0] ? -1 : 1);
+    const bedEarly = evenings.length >= 14 ? median(evenings.slice(0, 28).map(x => x[1])) : null;
+    const bedNow = evenings.length >= 14 ? median(evenings.slice(-28).map(x => x[1])) : null;
+    // Share of sleep that falls between 19:00 and 07:00
+    const nightShare = days => { const set = new Set(days); let tot = 0, night = 0;
+      sleeps.filter(e => set.has(e.day) && e.end).forEach(e => { for (let t = e.start; t < e.end; t += 5 * 6e4) { const m = Math.min(5, (e.end - t) / 6e4), h = new Date(t).getUTCHours(); tot += m; if (h >= 19 || h < 7) night += m; } });
+      return tot ? night / tot * 100 : null; };
+    const ok = [...okDays].sort();
+    const shareEarly = ok.length >= 28 ? nightShare(ok.slice(0, 28)) : null, shareNow = ok.length >= 28 ? nightShare(ok.slice(-28)) : null;
+    // Doubling birth weight, interpolated between weigh-ins
+    const w = STORE.weight; let doubled = null;
+    if (w.length > 1) { const target = w[0].weight_kg * 2; for (let i = 1; i < w.length; i++) { const a = w[i - 1], c = w[i];
+      if (a.weight_kg < target && c.weight_kg >= target) { const ta = Date.parse(a.date), tc = Date.parse(c.date); doubled = { t: ta + (tc - ta) * (target - a.weight_kg) / (c.weight_kg - a.weight_kg), from: w[0].weight_kg, to: target }; break; } } }
+    // Baby firsts logged in Nara
+    const babyFirsts = STORE.nara.filter(r => r.Type === 'Baby First' && r['[Baby First] Baby First']).map(r => ({ what: String(r['[Baby First] Baby First']), day: String(r['Start Date/time']).slice(0, 10) }));
+    // Who logged what
+    const people = d3.rollups(ev.filter(e => e.caregiver && e.caregiver !== 'Unknown'), v => v.length, e => e.caregiver).sort((a, c) => c[1] - a[1]);
+    const nightPeople = d3.rollups(feeds.filter(f => (f.hour >= 22 || f.hour < 6) && f.caregiver && f.caregiver !== 'Unknown'), v => v.length, f => f.caregiver).sort((a, c) => c[1] - a[1]);
+    return { name: window.BABY_NAME || 'The baby', months, birth, last, weeksOld, early, now, bigBottle, bigDay, bigPump, firsts, bedEarly, bedNow, evenings: evenings.length,
+      shareEarly, shareNow, doubled, babyFirsts, people, nightPeople, entries: ev.length };
+  }
+  const card = (label, value, small, wide) => `<div class="wr-card${wide ? ' wide' : ''}"><span>${label}</span><b>${value}</b>${small ? `<small>${small}</small>` : ''}</div>`;
+  function slides(S) {
+    const he = S.name === 'The baby' ? 'the baby' : esc(S.name);
+    const day = t => longDay(new Date(t)), age = t => `${S.weeksOld(t)} weeks old`;
+    const list = [];
+    list.push({ sec: '#7d3c98', pip: 'magnify', intro: true, kicker: 'The story so far', big: '', what: 'What the totals don\u2019t show',
+      line: `Patterns, records and firsts from ${he}\u2019s first ${S.months} months, worked out from every entry up to ${shortDay(new Date(S.last))}.`, cards: '' });
+    if (S.early && S.now) list.push({ sec: '#ea7a17', pip: 'bottle', kicker: 'Then and now', big: `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`, mid: true, what: 'feeds a day',
+      line: 'His first full week compared with the latest one.',
+      cards: card('Time between feeds', `${gapTxt(S.early.gap)} \u2192 ${gapTxt(S.now.gap)}`, 'Typical (median) gap', true) + (S.early.bottle && S.now.bottle ? card('Average bottle', `${n0(Math.round(S.early.bottle))} \u2192 ${n0(Math.round(S.now.bottle))} ml`, 'Early weeks also had direct breastfeeds') : '') });
+    if (S.bigBottle) list.push({ sec: '#4f9a2a', pip: 'bottle', kicker: 'Records', big: `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`, mid: true, what: 'his biggest bottle',
+      line: `On ${day(S.bigBottle.start)} at ${hm(new Date(S.bigBottle.start))}.`,
+      cards: (S.bigDay ? card('Most milk in one day', `${n0(S.bigDay.total_ml)} ml`, day(Date.parse(S.bigDay.day))) : '') + (S.bigPump ? card('Biggest pump session', `${n0(S.bigPump.pump_ml)} ml`, day(S.bigPump.start)) : '') });
+    if (S.firsts.length) { const top = S.firsts[S.firsts.length - 1];
+      list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: 'Sleep milestones', big: `${top.h} hours`, mid: true, what: `in one go, first at ${age(top.start)}`,
+        line: `${day(top.start)}.`,
+        cards: S.firsts.slice(-4).map(f => card(`First ${f.h}-hour sleep`, shortDay(new Date(f.start)), age(f.start))).join('') }); }
+    if (S.bedNow != null) list.push({ sec: '#2b7bbf', pip: 'clock', kicker: 'Bedtime', big: clock(S.bedNow), mid: true, what: 'typical bedtime lately',
+      line: 'The first sleep of 2 hours or more starting after 17:00, typical (median) over the last 4 weeks of complete sleep logs.',
+      cards: card('First 4 weeks of sleep logs', clock(S.bedEarly), S.bedEarly != null && S.bedNow != null ? `${gapTxt(Math.abs(S.bedEarly - S.bedNow))} ${S.bedNow < S.bedEarly ? 'earlier' : 'later'} now` : '') });
+    if (S.shareNow != null) list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: 'Night and day', big: `${Math.round(S.shareNow)}%`, what: 'of his sleep is now at night',
+      line: 'Share of sleep between 19:00 and 07:00 over the last 4 weeks of complete sleep logs.',
+      cards: card('First 4 weeks of sleep logs', `${Math.round(S.shareEarly)}%`) });
+    if (S.doubled) list.push({ sec: '#d9432b', pip: 'tape', kicker: 'Growing', big: 'Doubled', mid: true, what: 'his birth weight',
+      line: `From ${n1(S.doubled.from)} kg to ${n1(S.doubled.to)} kg, around ${day(S.doubled.t)}, at about ${age(S.doubled.t)}. Worked out between the two weigh-ins either side.`, cards: '' });
+    if (S.babyFirsts.length) list.push({ sec: '#d24f86', pip: 'hero', kicker: 'Firsts', big: '', what: S.babyFirsts.length === 1 ? 'A first worth logging' : 'Firsts worth logging',
+      line: 'From the firsts logged in Nara.', cards: S.babyFirsts.slice(0, 6).map(f => card(esc(f.what), shortDay(new Date(f.day)), age(Date.parse(f.day)))).join('') });
+    if (S.people.length > 1) { const tot = d3.sum(S.people, p => p[1]), ntot = d3.sum(S.nightPeople, p => p[1]);
+      list.push({ sec: '#4f9a2a', pip: 'notebook', kicker: 'The team', big: n0(tot), what: 'entries, logged by',
+        line: 'Who pressed the buttons, which is not always who did the job.',
+        cards: S.people.map(([p, v]) => card(esc(p), `${Math.round(v / tot * 100)}%`, `${n0(v)} entries` + (ntot ? `, ${n0((S.nightPeople.find(x => x[0] === p) || [0, 0])[1])} night feeds` : ''))).join('') }); }
+    list.push({ sec: '#ea7a17', pip: 'hero', kicker: `${S.months} months of ${he}`, big: '', what: 'The story so far',
+      line: `Data up to ${day(S.last)}. Load a newer export to update it.`,
+      grid: [S.early && S.now ? ['Feeds a day', `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`] : null, S.bigBottle ? ['Biggest bottle', `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`] : null,
+        S.firsts.length ? [`First ${S.firsts[S.firsts.length - 1].h}-hour sleep`, age(S.firsts[S.firsts.length - 1].start)] : null, S.bedNow != null ? ['Bedtime lately', clock(S.bedNow)] : null,
+        S.shareNow != null ? ['Sleep at night', `${Math.round(S.shareNow)}%`] : null, S.doubled ? ['Doubled birth weight', `at ${age(S.doubled.t)}`] : null].filter(Boolean) });
+    return list;
+  }
+  let list = [], at = 0, S = null;
+  function render() {
+    const d = list[at];
+    frame.style.setProperty('--sec', d.sec);
+    bars.innerHTML = list.map((_, i) => `<i class="${i <= at ? 'on' : ''}"></i>`).join('');
+    const who = `<div class="wr-who"><div><b>${esc(S.name)}</b><span>${S.months} months</span></div></div>`;
+    slideEl.className = 'wr-slide';
+    slideEl.innerHTML = (d.intro || at === list.length - 1 ? who : '') + `<div class="wr-pip">${pipSVG(d.pip)}</div>`
+      + `<div class="wr-kicker">${esc(d.kicker)}</div>` + (d.big ? `<div class="wr-big${d.mid ? ' wr-mid' : ''}">${d.big}</div>` : '')
+      + `<div class="wr-what">${esc(d.what)}</div><p class="wr-line">${d.line}</p>`
+      + (d.cards ? `<div class="wr-cards">${d.cards}</div>` : '')
+      + (d.grid ? `<div class="wr-grid">${d.grid.map(([k, v]) => card(k, v)).join('')}</div>` : '');
+    void slideEl.offsetWidth; slideEl.classList.add('in');
+    hint.style.display = at === 0 ? '' : 'none';
+  }
+  function go(dir) {
+    const next = at + dir;
+    if (next < 0) return;
+    if (next >= list.length) { close(); return; }
+    at = next; render();
+  }
+  function open() {
+    if (typeof READY !== 'undefined' && !READY) return;
+    try { S = stats(); list = slides(S); } catch (e) { console.error(e); return; }
+    at = 0; wr.hidden = false; document.body.style.overflow = 'hidden'; render(); $('wr-close').focus();
+  }
+  function close() { wr.hidden = true; document.body.style.overflow = ''; $('wr-open').focus(); }
+  $('wr-open').addEventListener('click', open);
+  $('wr-close').addEventListener('click', close);
+  wr.querySelector('.wr-back').addEventListener('click', () => go(-1));
+  wr.querySelector('.wr-next').addEventListener('click', () => go(1));
+  wr.addEventListener('click', e => { if (e.target === wr) close(); });
+  document.addEventListener('keydown', e => { if (wr.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') go(-1); });
 })();
 </script>
 </body>
