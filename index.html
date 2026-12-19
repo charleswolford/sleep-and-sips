@@ -2105,11 +2105,8 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
       if (a.weight_kg < target && c.weight_kg >= target) { const ta = Date.parse(a.date), tc = Date.parse(c.date); doubled = { t: ta + (tc - ta) * (target - a.weight_kg) / (c.weight_kg - a.weight_kg), from: w[0].weight_kg, to: target }; break; } } }
     // Baby firsts logged in Nara
     const babyFirsts = STORE.nara.filter(r => r.Type === 'Baby First' && r['[Baby First] Baby First']).map(r => ({ what: String(r['[Baby First] Baby First']), day: String(r['Start Date/time']).slice(0, 10) }));
-    // Who logged what
-    const people = d3.rollups(ev.filter(e => e.caregiver && e.caregiver !== 'Unknown'), v => v.length, e => e.caregiver).sort((a, c) => c[1] - a[1]);
-    const nightPeople = d3.rollups(feeds.filter(f => (f.hour >= 22 || f.hour < 6) && f.caregiver && f.caregiver !== 'Unknown'), v => v.length, f => f.caregiver).sort((a, c) => c[1] - a[1]);
     return { name: window.BABY_NAME || 'The baby', months, birth, last, weeksOld, early, now, bigBottle, bigDay, bigPump, firsts, bedEarly, bedNow, evenings: evenings.length,
-      shareEarly, shareNow, doubled, babyFirsts, people, nightPeople, entries: ev.length };
+      shareEarly, shareNow, doubled, babyFirsts, entries: ev.length };
   }
   const card = (label, value, small, wide) => `<div class="wr-card${wide ? ' wide' : ''}"><span>${label}</span><b>${value}</b>${small ? `<small>${small}</small>` : ''}</div>`;
   function slides(S) {
@@ -2138,10 +2135,6 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
       line: `From ${n1(S.doubled.from)} kg to ${n1(S.doubled.to)} kg, around ${day(S.doubled.t)}, at about ${age(S.doubled.t)}. Worked out between the two weigh-ins either side.`, cards: '' });
     if (S.babyFirsts.length) list.push({ sec: '#d24f86', pip: 'hero', kicker: 'Firsts', big: '', what: S.babyFirsts.length === 1 ? 'A first worth logging' : 'Firsts worth logging',
       line: 'From the firsts logged in Nara.', cards: S.babyFirsts.slice(0, 6).map(f => card(esc(f.what), shortDay(new Date(f.day)), age(Date.parse(f.day)))).join('') });
-    if (S.people.length > 1) { const tot = d3.sum(S.people, p => p[1]), ntot = d3.sum(S.nightPeople, p => p[1]);
-      list.push({ sec: '#4f9a2a', pip: 'notebook', kicker: 'The team', big: n0(tot), what: 'entries, logged by',
-        line: 'Who pressed the buttons, which is not always who did the job.',
-        cards: S.people.map(([p, v]) => card(esc(p), `${Math.round(v / tot * 100)}%`, `${n0(v)} entries` + (ntot ? `, ${n0((S.nightPeople.find(x => x[0] === p) || [0, 0])[1])} night feeds` : ''))).join('') }); }
     list.push({ sec: '#ea7a17', pip: 'hero', kicker: `${S.months} months of ${he}`, big: '', what: 'The story so far',
       line: `Data up to ${day(S.last)}. Load a newer export to update it.`,
       grid: [S.early && S.now ? ['Feeds a day', `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`] : null, S.bigBottle ? ['Biggest bottle', `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`] : null,
