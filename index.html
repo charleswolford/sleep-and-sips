@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Sleep and Sips</title>
-<script>try { localStorage.removeItem("sas-lang"); var t = localStorage.getItem("sas-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<script>try { if (localStorage.getItem("sas-lang") === "cs" && !/cs\.html$/.test(location.pathname)) location.replace("cs.html"); var t = localStorage.getItem("sas-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -56,7 +56,8 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .err { color: var(--color-bad); font-weight: 600; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-lg); }
 .bar .grow { flex: 1 1 auto; }
-.theme-row { align-self: flex-end; }
+.theme-row { align-self: flex-end; display: flex; align-items: center; gap: var(--cds-gap-md); }
+.lang-link { font-size: var(--cds-font-size-caption); }
 .theme-tog { position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .theme-tog::before { content: ''; position: absolute; top: 3px; left: 3px; width: 34px; height: 34px; border-radius: 50%; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-border-line); transition: transform .25s ease; }
 :root.is-dark .theme-tog::before { transform: translateX(36px); }
@@ -174,6 +175,9 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
 .wr-bars i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
 .wr-bars i.on { background: rgba(255,255,255,.9); }
 .wr-close { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 30px); right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #fff; cursor: pointer; font-size: 30px; line-height: 1; }
+.wr-save { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 30px); right: 58px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: #fff; display: grid; place-items: center; }
+.wr-save:disabled { opacity: .4; }
+.wr-slide.wr-tight .wr-pip { display: none; }
 .wr-tap { position: absolute; z-index: 2; inset: 0; display: flex; }
 .wr-tap button { border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .wr-tap .wr-back { flex: 0 0 30%; } .wr-tap .wr-next { flex: 1; }
@@ -206,7 +210,7 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
 <body>
 <main class="page">
   <div class="landing" id="landing">
-    <div class="theme-row"><button class="theme-tog" type="button" data-theme-tog aria-label="Switch between light and dark"><span class="theme-ic theme-sun" data-ic="sun"></span><span class="theme-ic theme-moon" data-ic="moon"></span></button></div>
+    <div class="theme-row"><a class="plain lang-link" href="cs.html" data-lang="cs" lang="cs">Česky</a><button class="theme-tog" type="button" data-theme-tog aria-label="Switch between light and dark"><span class="theme-ic theme-sun" data-ic="sun"></span><span class="theme-ic theme-moon" data-ic="moon"></span></button></div>
     <div class="pip-slot pip-hero" data-pip="hero"></div>
     <h1 class="fi-title">Sleep and Sips</h1>
     <p>Load the latest export from Nara Baby to see the baby's charts. The file is read on this device only. Nothing is uploaded or sent anywhere.</p>
@@ -218,6 +222,7 @@ body.dragging .page { outline: 3px dashed #2bb3a9; outline-offset: 6px; border-r
     <span class="grow" id="asof"></span>
     <label class="load small">Load newer export<input type="file" accept=".csv,text/csv,text/comma-separated-values"></label>
     <button class="plain" id="clear" type="button">Forget data on this device</button>
+    <a class="plain lang-link" href="cs.html" data-lang="cs" lang="cs">Česky</a>
     <button class="theme-tog" type="button" data-theme-tog aria-label="Switch between light and dark"><span class="theme-ic theme-sun" data-ic="sun"></span><span class="theme-ic theme-moon" data-ic="moon"></span></button>
   </div>
 
@@ -2051,6 +2056,7 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
   <div class="wr-frame" id="wr-frame">
     <div class="wr-bars" id="wr-bars"></div>
     <button class="wr-close" type="button" id="wr-close" aria-label="Close">&times;</button>
+    <button class="wr-save" type="button" id="wr-save" aria-label="Save image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></button>
     <div class="wr-slide" id="wr-slide" aria-live="polite"></div>
     <div class="wr-tap"><button class="wr-back" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button></div>
     <div class="wr-hint" id="wr-hint">Tap to continue</div>
@@ -2058,31 +2064,108 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
 </div>
 <script>
 (function () {
+  // STORY-TEXT-START
+  const T = {
+    fmtLong: '%A %-d %B', fmtShort: '%-d %B',
+    baby: 'The baby', babyLower: 'the baby',
+    months: n => `${n} ${n === 1 ? 'month' : 'months'}`,
+    weeksOld: n => `${n} weeks old`,
+    hrs: m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`,
+    mins: m => m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m} min`,
+    arrow: (a, b) => `${a} \u2192 ${b}`,
+    pct: v => `${v}%`,
+    dateLine: d => `${d}.`,
+    ord: n => { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th')); },
+    // intro
+    introKicker: 'The story so far', introWhat: 'What the totals don\u2019t show',
+    introLine: (he, months, last) => `Patterns, records and milestones from ${he}\u2019s first ${months}, worked out from every entry up to ${last}.`,
+    // month chapters
+    chKicker: (n, sofar) => `Month ${n}${sofar ? ', so far' : ''}`,
+    chRange: (a, b) => `${a} to ${b}`,
+    chSleepBig: h => `${h} hours`, chSleepWhat: (h, d) => `first ${h}-hour sleep, on ${d}`,
+    chDoubledBig: 'Doubled', chDoubledWhat: d => `his birth weight, around ${d}`,
+    chBottleWhat: d => `his biggest bottle yet, on ${d}`,
+    chDayWhat: d => `his most milk in one day, on ${d}`,
+    chFeedsWhat: prev => `feeds a day, down from ${prev} the month before`,
+    chFeedsUpWhat: prev => `feeds a day, up from ${prev} the month before`,
+    chFirstWhat: 'feeds a day in his first month',
+    chAlso: items => `Also this month: ${items.join('; ')}.`,
+    chEvSleep: (h, d) => `first ${h}-hour sleep on ${d}`,
+    chEvDoubled: d => `doubled his birth weight around ${d}`,
+    chEvBottle: (ml, d) => `biggest bottle yet (${ml} ml) on ${d}`,
+    chEvDay: (ml, d) => `most milk in a day (${ml} ml) on ${d}`,
+    cFeeds: 'Feeds a day', cBottle: 'Average bottle', cSleep: 'Sleep a day', cNappies: 'Nappies a day', cBed: 'Typical bedtime',
+    // then and now
+    tnKicker: 'Then and now', tnWhat: 'feeds a day', tnLine: 'His first full week compared with the latest one.',
+    tnGap: 'Time between feeds', tnGapNote: 'Typical (median) gap', tnBottle: 'Average bottle', tnBottleNote: 'Early weeks also had direct breastfeeds',
+    // records
+    rcKicker: 'Records', rcWhat: 'his biggest bottle', rcLine: (d, t) => `On ${d} at ${t}.`,
+    rcDay: 'Most milk in one day', rcPump: 'Biggest pump session',
+    // sleep milestones
+    smKicker: 'Sleep milestones', smWhat: age => `in one go, first at ${age}`, smCard: h => `First ${h}-hour sleep`,
+    // bedtime
+    bdKicker: 'Bedtime', bdWhat: 'typical bedtime lately',
+    bdLine: 'The first sleep of 2 hours or more starting after 17:00, typical (median) over the last 4 weeks of complete sleep logs.',
+    firstWeeks: 'First 4 weeks of sleep logs', bdShift: (gap, earlier) => `${gap} ${earlier ? 'earlier' : 'later'} now`,
+    // night and day
+    ndKicker: 'Night and day', ndWhat: 'of his sleep is now at night',
+    ndLine: 'Share of sleep between 19:00 and 07:00 over the last 4 weeks of complete sleep logs.',
+    // growing
+    grKicker: 'Growing', grBig: 'Doubled', grWhat: 'his birth weight',
+    grLine: (a, b, d, age) => `From ${a} kg to ${b} kg, around ${d}, at about ${age}. Worked out between the two weigh-ins either side.`,
+    // on track
+    otKicker: 'If he stays on track', otWhat: label => `at ${label}`,
+    otLine: (c, d) => `He was on the ${c} WHO centile at his last weigh-in, on ${d}. Babies often move between centiles, so this is where he would be if he stays on the same one, not a forecast.`,
+    otAt: m => m === 12 ? 'his first birthday' : m === 24 ? 'his second birthday' : `${m} months`,
+    otCard: m => m === 12 ? 'First birthday' : m === 24 ? 'Second birthday' : `${m} months`,
+    // by the numbers
+    bnKicker: 'By the numbers', bnWhat: 'his own body weight, in milk',
+    bnLine: (l, kg) => `${l} litres drunk so far, and he weighed ${kg} kg at his last weigh-in.`,
+    bnPumped: 'Breast milk pumped', bnLitres: l => `${l} litres`, bnPints: p => `About ${p} pints`,
+    bnNight: 'Up in the night', bnNightNote: 'Things logged between 23:00 and 05:00',
+    bnWeekendLabel: 'Weekends', bnWeekend: (m, less) => `${m} ${less ? 'less' : 'more'} sleep`, bnWeekendNote: (we, wd) => `${we} a day, against ${wd} on weekdays (last 8 weeks)`,
+    // coming up
+    cuKicker: 'Coming up', cuLine: 'If things carry on at the pace of the last 4 weeks.',
+    cuNappy: n => `${n} nappy`, cuFeed: n => `${n} feed`, cuMilk: n => `${n} litres of milk`, cuSleep: n => `${n} hours of sleep`,
+    cuNth: n => n + 'th', cuAround: d => `around ${d}`,
+    // summary
+    suKicker: (months, he) => `${months} of ${he}`, suWhat: 'The story so far', suLine: d => `Data up to ${d}. Load a newer export to update it.`,
+    suFeeds: 'Feeds a day', suBottle: 'Biggest bottle', suSleep: h => `First ${h}-hour sleep`, suBed: 'Bedtime lately', suNight: 'Sleep at night', suMilk: 'Body weight in milk',
+    // controls
+    save: 'Save image', saving: 'Saving\u2026', imgName: 'story', shareTitle: 'Story so far'
+  };
+  // STORY-TEXT-END
   const $ = id => document.getElementById(id);
   const wr = $('wr'), frame = $('wr-frame'), slideEl = $('wr-slide'), bars = $('wr-bars'), hint = $('wr-hint');
   const n0 = d3.format(','), n1 = d3.format(',.1f');
-  const longDay = d3.utcFormat('%A %-d %B'), hm = d3.utcFormat('%H:%M'), shortDay = d3.utcFormat('%-d %B');
+  const asFmt = f => typeof f === 'function' ? f : d3.utcFormat(f);
+  const longDay = asFmt(T.fmtLong), hm = d3.utcFormat('%H:%M'), shortDay = asFmt(T.fmtShort);
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const hrs = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; };
+  const hrs = h => T.hrs(Math.round(h * 60));
   const clock = h => { h = ((h % 24) + 24) % 24; let H = Math.floor(h), M = Math.round((h - H) * 60); if (M === 60) { H = (H + 1) % 24; M = 0; } return `${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}`; };
-  const gapTxt = h => { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m} min`; };
+  const gapTxt = h => T.mins(Math.round(h * 60));
   const median = v => v.length ? d3.median(v) : null;
+  const DAY = 864e5;
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const addMonths = (t, n) => { const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate(); const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return Date.UTC(y, m, Math.min(day, last)); };
+  function lmsTable() { const t = {}; (STORE.who || []).forEach(r => { const a = Array.isArray(r) ? r : [r.Age, r.L, r.M, r.S]; t[Math.round(Number(a[0]))] = { L: Number(a[1]), M: Number(a[2]), S: Number(a[3]) }; }); return t; }
   function stats() {
     const ev = STORE.events, feeds = STORE.feeds, daily = STORE.daily, prof = STORE.profile[0];
     const full = daily.filter(d => !d.partial);
     const birth = Date.parse(prof.birth_date), last = Date.parse(prof.last_logged_day);
     const b = new Date(birth), l = new Date(last);
     let months = (l.getUTCFullYear() - b.getUTCFullYear()) * 12 + l.getUTCMonth() - b.getUTCMonth(); if (l.getUTCDate() < b.getUTCDate()) months -= 1;
-    const weeksOld = t => Math.floor((t - birth) / 864e5 / 7);
+    const weeksOld = t => Math.floor((t - birth) / DAY / 7);
+    const bottleMl = f => f.bm_ml + f.formula_ml + f.other_ml;
     // Then and now: first 7 full days against the last 7
     const span = days => { const set = new Set(days.map(d => d.day)); const fs = feeds.filter(f => set.has(f.day));
-      const bottles = fs.filter(f => f.type === 'Bottle Feed').map(f => f.bm_ml + f.formula_ml + f.other_ml).filter(v => v > 0);
+      const bt = fs.filter(f => f.type === 'Bottle Feed').map(bottleMl).filter(v => v > 0);
       const gaps = []; for (let i = 1; i < fs.length; i++) gaps.push((fs[i].start - fs[i - 1].start) / 36e5);
-      return { feeds: fs.length / days.length, bottle: bottles.length ? d3.mean(bottles) : null, gap: median(gaps) }; };
+      return { feeds: fs.length / days.length, bottle: bt.length ? d3.mean(bt) : null, gap: median(gaps) }; };
     const early = full.length >= 21 ? span(full.slice(0, 7)) : null, now = full.length >= 21 ? span(full.slice(-7)) : null;
     // Records
     const bottles = feeds.filter(f => f.type === 'Bottle Feed');
-    const bigBottle = bottles.length ? bottles.reduce((m, f) => (f.bm_ml + f.formula_ml + f.other_ml) > (m.bm_ml + m.formula_ml + m.other_ml) ? f : m) : null;
+    const bigBottle = bottles.length ? bottles.reduce((m, f) => bottleMl(f) > bottleMl(m) ? f : m) : null;
     const bigDay = full.length ? full.reduce((m, d) => d.total_ml > m.total_ml ? d : m) : null;
     const pumps = ev.filter(e => e.type === 'Pump' && e.pump_ml > 0);
     const bigPump = pumps.length ? pumps.reduce((m, e) => e.pump_ml > m.pump_ml ? e : m) : null;
@@ -2105,39 +2188,102 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
     const w = STORE.weight; let doubled = null;
     if (w.length > 1) { const target = w[0].weight_kg * 2; for (let i = 1; i < w.length; i++) { const a = w[i - 1], c = w[i];
       if (a.weight_kg < target && c.weight_kg >= target) { const ta = Date.parse(a.date), tc = Date.parse(c.date); doubled = { t: ta + (tc - ta) * (target - a.weight_kg) / (c.weight_kg - a.weight_kg), from: w[0].weight_kg, to: target }; break; } } }
-    return { name: window.BABY_NAME || 'The baby', months, birth, last, weeksOld, early, now, bigBottle, bigDay, bigPump, firsts, bedEarly, bedNow, evenings: evenings.length,
-      shareEarly, shareNow, doubled, entries: ev.length };
+    // If he stays on his centile: WHO weight at the same z-score
+    let track = null; const lw = w[w.length - 1];
+    if (lw && lw.z_score != null) { const lms = lmsTable(), out = [];
+      [6, 9, 12, 18, 24].forEach(m => { const t = addMonths(birth, m), age = Math.round((t - birth) / DAY), r = lms[age];
+        if (r && t > Date.parse(lw.date)) out.push({ m, kg: r.M * Math.pow(1 + r.L * r.S * lw.z_score, 1 / r.L) }); });
+      if (out.length) track = { centile: lw.who_centile, date: Date.parse(lw.date), points: out.slice(0, 3) }; }
+    // By the numbers
+    const milkL = d3.sum(daily, d => d.total_ml) / 1000, pumpedL = d3.sum(pumps, e => e.pump_ml) / 1000;
+    const nightEntries = ev.filter(e => e.type !== 'Sleep' && (e.hour >= 23 || e.hour < 5)).length;
+    const recentOk = daily.filter(d => d.sleep_complete && Date.parse(d.day) > last - 56 * DAY);
+    const we = recentOk.filter(d => [0, 6].includes(new Date(d.day).getUTCDay())), wd = recentOk.filter(d => ![0, 6].includes(new Date(d.day).getUTCDay()));
+    const weekend = we.length >= 4 && wd.length >= 10 ? { we: d3.mean(we, d => d.sleep_h), wd: d3.mean(wd, d => d.sleep_h) } : null;
+    // Coming up: next round number at the pace of the last 28 full days
+    const recent = full.slice(-28), recentSet = new Set(recent.map(d => d.day));
+    const napAll = STORE.nappies, sleepH = d3.sum(sleeps, e => e.sleep_h);
+    const next = (cur, perDay, step) => { if (!perDay || perDay <= 0) return null; const target = (Math.floor(cur / step) + 1) * step; return { target, t: last + Math.ceil((target - cur) / perDay) * DAY }; };
+    const coming = recent.length >= 14 ? [
+      { kind: 'nappy', ...next(d3.sum(napAll, d => d.total), d3.sum(napAll.filter(d => recentSet.has(d.day)), d => d.total) / recent.length, 500) },
+      { kind: 'feed', ...next(feeds.length, feeds.filter(f => recentSet.has(f.day)).length / recent.length, 500) },
+      { kind: 'milk', ...next(milkL, d3.sum(recent, d => d.total_ml) / 1000 / recent.length, 50) },
+      { kind: 'sleep', ...next(sleepH, d3.sum(sleeps.filter(e => recentSet.has(e.day)), e => e.sleep_h) / recent.length, 500) }
+    ].filter(c => c.t).sort((a, c) => a.t - c.t) : [];
+    // Month chapters
+    const chapters = [];
+    for (let k = 1; k <= months + 1; k++) {
+      const a = addMonths(birth, k - 1), z = addMonths(birth, k); if (a > last) break;
+      const inM = t => t >= a && t < z, dayIn = d => inM(Date.parse(d));
+      const mFull = full.filter(d => dayIn(d.day)); if (!mFull.length) continue;
+      const set = new Set(mFull.map(d => d.day));
+      const mFeeds = feeds.filter(f => set.has(f.day));
+      const bt = mFeeds.filter(f => f.type === 'Bottle Feed').map(bottleMl).filter(v => v > 0);
+      const mOk = mFull.filter(d => d.sleep_complete);
+      const mEven = evenings.filter(x => dayIn(x[0]));
+      const ev2 = [];
+      firsts.filter(f => inM(f.start)).forEach(f => ev2.push({ k: 'sleep', h: f.h, t: f.start }));
+      if (doubled && inM(doubled.t)) ev2.push({ k: 'doubled', t: doubled.t });
+      if (bigBottle && inM(bigBottle.start)) ev2.push({ k: 'bottle', ml: bottleMl(bigBottle), t: bigBottle.start });
+      if (bigDay && dayIn(bigDay.day)) ev2.push({ k: 'day', ml: bigDay.total_ml, t: Date.parse(bigDay.day) });
+      chapters.push({ k, a, z: Math.min(z - DAY, last), sofar: z - DAY > last, feeds: mFeeds.length / mFull.length, bottle: bt.length ? d3.mean(bt) : null,
+        sleep: mOk.length >= 7 ? d3.mean(mOk, d => d.sleep_h) : null, nappies: d3.mean(napAll.filter(d => set.has(d.day)), d => d.total),
+        bed: mEven.length >= 10 ? median(mEven.map(x => x[1])) : null, events: ev2 });
+    }
+    return { name: window.BABY_NAME || T.baby, months, birth, last, weeksOld, early, now, bigBottle, bigDay, bigPump, firsts, bedEarly, bedNow, shareEarly, shareNow, doubled,
+      track, milkL, pumpedL, lastW: lw, nightEntries, weekend, coming, chapters, bottleMl };
   }
   const card = (label, value, small, wide) => `<div class="wr-card${wide ? ' wide' : ''}"><span>${label}</span><b>${value}</b>${small ? `<small>${small}</small>` : ''}</div>`;
+  const CH_COLOURS = ['#7d3c98', '#2b7bbf', '#4f9a2a', '#e2a400', '#ea7a17', '#d24f86', '#d9432b'];
+  const CH_PIPS = ['hero', 'sleep', 'bottle', 'bib', 'clock', 'notebook', 'tape'];
   function slides(S) {
-    const he = S.name === 'The baby' ? 'the baby' : esc(S.name);
-    const day = t => longDay(new Date(t)), age = t => `${S.weeksOld(t)} weeks old`;
+    const he = S.name === T.baby ? T.babyLower : S.name;
+    const day = t => longDay(new Date(t)), sday = t => shortDay(new Date(t)), age = t => T.weeksOld(S.weeksOld(t));
     const list = [];
-    list.push({ sec: '#7d3c98', pip: 'magnify', intro: true, kicker: 'The story so far', big: '', what: 'What the totals don\u2019t show',
-      line: `Patterns, records and milestones from ${he}\u2019s first ${S.months} months, worked out from every entry up to ${shortDay(new Date(S.last))}.`, cards: '' });
-    if (S.early && S.now) list.push({ sec: '#ea7a17', pip: 'bottle', kicker: 'Then and now', big: `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`, mid: true, what: 'feeds a day',
-      line: 'His first full week compared with the latest one.',
-      cards: card('Time between feeds', `${gapTxt(S.early.gap)} \u2192 ${gapTxt(S.now.gap)}`, 'Typical (median) gap', true) + (S.early.bottle && S.now.bottle ? card('Average bottle', `${n0(Math.round(S.early.bottle))} \u2192 ${n0(Math.round(S.now.bottle))} ml`, 'Early weeks also had direct breastfeeds') : '') });
-    if (S.bigBottle) list.push({ sec: '#4f9a2a', pip: 'bottle', kicker: 'Records', big: `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`, mid: true, what: 'his biggest bottle',
-      line: `On ${day(S.bigBottle.start)} at ${hm(new Date(S.bigBottle.start))}.`,
-      cards: (S.bigDay ? card('Most milk in one day', `${n0(S.bigDay.total_ml)} ml`, day(Date.parse(S.bigDay.day))) : '') + (S.bigPump ? card('Biggest pump session', `${n0(S.bigPump.pump_ml)} ml`, day(S.bigPump.start)) : '') });
+    list.push({ sec: '#7d3c98', pip: 'magnify', intro: true, kicker: T.introKicker, what: T.introWhat, line: T.introLine(he, T.months(S.months), sday(S.last), S.months) });
+    // One chapter per month of his life
+    S.chapters.forEach((c, i) => {
+      const evs = c.events, sleepEv = evs.filter(e => e.k === 'sleep').pop(), dbl = evs.find(e => e.k === 'doubled'), btl = evs.find(e => e.k === 'bottle'), dmax = evs.find(e => e.k === 'day');
+      const prev = S.chapters[i - 1];
+      let big, what, used;
+      if (sleepEv) { big = T.chSleepBig(sleepEv.h); what = T.chSleepWhat(sleepEv.h, sday(sleepEv.t)); used = sleepEv; }
+      else if (dbl) { big = T.chDoubledBig; what = T.chDoubledWhat(sday(dbl.t)); used = dbl; }
+      else if (btl) { big = `${n0(btl.ml)} ml`; what = T.chBottleWhat(sday(btl.t)); used = btl; }
+      else if (dmax) { big = `${n0(dmax.ml)} ml`; what = T.chDayWhat(sday(dmax.t)); used = dmax; }
+      else if (prev) { big = n1(c.feeds); what = c.feeds <= prev.feeds ? T.chFeedsWhat(n1(prev.feeds)) : T.chFeedsUpWhat(n1(prev.feeds)); }
+      else { big = n1(c.feeds); what = T.chFirstWhat; }
+      const others = evs.filter(e => e !== used).map(e => e.k === 'sleep' ? T.chEvSleep(e.h, sday(e.t)) : e.k === 'doubled' ? T.chEvDoubled(sday(e.t)) : e.k === 'bottle' ? T.chEvBottle(n0(e.ml), sday(e.t)) : T.chEvDay(n0(e.ml), sday(e.t)));
+      const cardList = [card(T.cFeeds, n1(c.feeds)), c.bottle ? card(T.cBottle, `${n0(Math.round(c.bottle))} ml`) : null, c.sleep != null ? card(T.cSleep, hrs(c.sleep)) : null,
+        c.bed != null ? card(T.cBed, clock(c.bed)) : null, card(T.cNappies, n1(c.nappies))].filter(Boolean);
+      const cards = cardList.slice(0, 4).join('');
+      list.push({ sec: CH_COLOURS[i % CH_COLOURS.length], pip: CH_PIPS[i % CH_PIPS.length], kicker: T.chKicker(c.k, c.sofar), big, mid: true, what,
+        line: `${T.chRange(sday(c.a), sday(c.z))}.${others.length ? ' ' + T.chAlso(others) : ''}`, cards });
+    });
+    if (S.early && S.now) list.push({ sec: '#ea7a17', pip: 'bottle', kicker: T.tnKicker, big: T.arrow(n1(S.early.feeds), n1(S.now.feeds)), mid: true, what: T.tnWhat, line: T.tnLine,
+      cards: card(T.tnGap, T.arrow(gapTxt(S.early.gap), gapTxt(S.now.gap)), T.tnGapNote, true) + (S.early.bottle && S.now.bottle ? card(T.tnBottle, `${T.arrow(n0(Math.round(S.early.bottle)), n0(Math.round(S.now.bottle)))} ml`, T.tnBottleNote) : '') });
+    if (S.bigBottle) list.push({ sec: '#4f9a2a', pip: 'bottle', kicker: T.rcKicker, big: `${n0(S.bottleMl(S.bigBottle))} ml`, mid: true, what: T.rcWhat, line: T.rcLine(day(S.bigBottle.start), hm(new Date(S.bigBottle.start))),
+      cards: (S.bigDay ? card(T.rcDay, `${n0(S.bigDay.total_ml)} ml`, day(Date.parse(S.bigDay.day))) : '') + (S.bigPump ? card(T.rcPump, `${n0(S.bigPump.pump_ml)} ml`, day(S.bigPump.start)) : '') });
     if (S.firsts.length) { const top = S.firsts[S.firsts.length - 1];
-      list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: 'Sleep milestones', big: `${top.h} hours`, mid: true, what: `in one go, first at ${age(top.start)}`,
-        line: `${day(top.start)}.`,
-        cards: S.firsts.slice(-4).map(f => card(`First ${f.h}-hour sleep`, shortDay(new Date(f.start)), age(f.start))).join('') }); }
-    if (S.bedNow != null) list.push({ sec: '#2b7bbf', pip: 'clock', kicker: 'Bedtime', big: clock(S.bedNow), mid: true, what: 'typical bedtime lately',
-      line: 'The first sleep of 2 hours or more starting after 17:00, typical (median) over the last 4 weeks of complete sleep logs.',
-      cards: card('First 4 weeks of sleep logs', clock(S.bedEarly), S.bedEarly != null && S.bedNow != null ? `${gapTxt(Math.abs(S.bedEarly - S.bedNow))} ${S.bedNow < S.bedEarly ? 'earlier' : 'later'} now` : '') });
-    if (S.shareNow != null) list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: 'Night and day', big: `${Math.round(S.shareNow)}%`, what: 'of his sleep is now at night',
-      line: 'Share of sleep between 19:00 and 07:00 over the last 4 weeks of complete sleep logs.',
-      cards: card('First 4 weeks of sleep logs', `${Math.round(S.shareEarly)}%`) });
-    if (S.doubled) list.push({ sec: '#d9432b', pip: 'tape', kicker: 'Growing', big: 'Doubled', mid: true, what: 'his birth weight',
-      line: `From ${n1(S.doubled.from)} kg to ${n1(S.doubled.to)} kg, around ${day(S.doubled.t)}, at about ${age(S.doubled.t)}. Worked out between the two weigh-ins either side.`, cards: '' });
-    list.push({ sec: '#ea7a17', pip: 'hero', kicker: `${S.months} months of ${he}`, big: '', what: 'The story so far',
-      line: `Data up to ${day(S.last)}. Load a newer export to update it.`,
-      grid: [S.early && S.now ? ['Feeds a day', `${n1(S.early.feeds)} \u2192 ${n1(S.now.feeds)}`] : null, S.bigBottle ? ['Biggest bottle', `${n0(S.bigBottle.bm_ml + S.bigBottle.formula_ml + S.bigBottle.other_ml)} ml`] : null,
-        S.firsts.length ? [`First ${S.firsts[S.firsts.length - 1].h}-hour sleep`, age(S.firsts[S.firsts.length - 1].start)] : null, S.bedNow != null ? ['Bedtime lately', clock(S.bedNow)] : null,
-        S.shareNow != null ? ['Sleep at night', `${Math.round(S.shareNow)}%`] : null, S.doubled ? ['Doubled birth weight', `at ${age(S.doubled.t)}`] : null].filter(Boolean) });
+      list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: T.smKicker, big: T.chSleepBig(top.h), mid: true, what: T.smWhat(age(top.start)), line: T.dateLine(day(top.start)),
+        cards: S.firsts.slice(-4).map(f => card(T.smCard(f.h), sday(f.start), age(f.start))).join('') }); }
+    if (S.bedNow != null) list.push({ sec: '#2b7bbf', pip: 'clock', kicker: T.bdKicker, big: clock(S.bedNow), mid: true, what: T.bdWhat, line: T.bdLine,
+      cards: card(T.firstWeeks, clock(S.bedEarly), T.bdShift(gapTxt(Math.abs(S.bedEarly - S.bedNow)), S.bedNow < S.bedEarly)) });
+    if (S.shareNow != null) list.push({ sec: '#2b7bbf', pip: 'sleep', kicker: T.ndKicker, big: T.pct(Math.round(S.shareNow)), what: T.ndWhat, line: T.ndLine, cards: card(T.firstWeeks, T.pct(Math.round(S.shareEarly))) });
+    if (S.doubled) list.push({ sec: '#d9432b', pip: 'tape', kicker: T.grKicker, big: T.grBig, mid: true, what: T.grWhat, line: T.grLine(n1(S.doubled.from), n1(S.doubled.to), day(S.doubled.t), age(S.doubled.t)) });
+    if (S.track) { const pts = S.track.points, hero = pts.find(p => p.m === 12) || pts[pts.length - 1];
+      list.push({ sec: '#d9432b', pip: 'tape', kicker: T.otKicker, big: `${n1(hero.kg)} kg`, mid: true, what: T.otWhat(T.otAt(hero.m)), line: T.otLine(T.ord(S.track.centile), day(S.track.date)),
+        cards: pts.map(p => card(T.otCard(p.m), `${n1(p.kg)} kg`)).join('') }); }
+    if (S.lastW && S.milkL) list.push({ sec: '#e2a400', pip: 'bottle', kicker: T.bnKicker, big: `${Math.round(S.milkL / S.lastW.weight_kg)}\u00d7`, what: T.bnWhat, line: T.bnLine(n1(S.milkL), n1(S.lastW.weight_kg)),
+      cards: (S.pumpedL ? card(T.bnPumped, T.bnLitres(n1(S.pumpedL)), T.bnPints(n0(Math.round(S.pumpedL * 1.75975)), S.pumpedL)) : '') + card(T.bnNight, n0(S.nightEntries), T.bnNightNote)
+        + (S.weekend ? card(T.bnWeekendLabel, T.bnWeekend(gapTxt(Math.abs(S.weekend.wd - S.weekend.we)), S.weekend.we < S.weekend.wd), T.bnWeekendNote(hrs(S.weekend.we), hrs(S.weekend.wd)), true) : '') });
+    if (S.coming.length) { const label = c => c.kind === 'nappy' ? T.cuNappy(T.cuNth(n0(c.target))) : c.kind === 'feed' ? T.cuFeed(T.cuNth(n0(c.target))) : c.kind === 'milk' ? T.cuMilk(n0(c.target)) : T.cuSleep(n0(c.target));
+      const first = S.coming[0];
+      list.push({ sec: '#4f9a2a', pip: 'notebook', kicker: T.cuKicker, big: sday(first.t), mid: true, what: label(first), line: T.cuLine,
+        cards: S.coming.slice(1).map(c => card(label(c), T.cuAround(sday(c.t)))).join('') }); }
+    list.push({ sec: '#ea7a17', pip: 'hero', kicker: T.suKicker(T.months(S.months), he), what: T.suWhat, line: T.suLine(day(S.last)),
+      grid: [S.early && S.now ? [T.suFeeds, T.arrow(n1(S.early.feeds), n1(S.now.feeds))] : null, S.bigBottle ? [T.suBottle, `${n0(S.bottleMl(S.bigBottle))} ml`] : null,
+        S.firsts.length ? [T.suSleep(S.firsts[S.firsts.length - 1].h), age(S.firsts[S.firsts.length - 1].start)] : null, S.bedNow != null ? [T.suBed, clock(S.bedNow)] : null,
+        S.shareNow != null ? [T.suNight, T.pct(Math.round(S.shareNow))] : null, S.lastW && S.milkL ? [T.suMilk, `${Math.round(S.milkL / S.lastW.weight_kg)}\u00d7`] : null].filter(Boolean) });
     return list;
   }
   let list = [], at = 0, S = null;
@@ -2145,14 +2291,16 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
     const d = list[at];
     frame.style.setProperty('--sec', d.sec);
     bars.innerHTML = list.map((_, i) => `<i class="${i <= at ? 'on' : ''}"></i>`).join('');
-    const who = `<div class="wr-who"><div><b>${esc(S.name)}</b><span>${S.months} months</span></div></div>`;
+    const who = `<div class="wr-who"><div><b>${esc(S.name)}</b><span>${T.months(S.months)}</span></div></div>`;
     slideEl.className = 'wr-slide';
     slideEl.innerHTML = (d.intro || at === list.length - 1 ? who : '') + `<div class="wr-pip">${pipSVG(d.pip)}</div>`
-      + `<div class="wr-kicker">${esc(d.kicker)}</div>` + (d.big ? `<div class="wr-big${d.mid ? ' wr-mid' : ''}">${d.big}</div>` : '')
-      + `<div class="wr-what">${esc(d.what)}</div><p class="wr-line">${d.line}</p>`
+      + `<div class="wr-kicker">${esc(d.kicker)}</div>` + (d.big ? `<div class="wr-big${d.mid ? ' wr-mid' : ''}">${esc(d.big)}</div>` : '')
+      + `<div class="wr-what">${esc(d.what)}</div><p class="wr-line">${esc(d.line)}</p>`
       + (d.cards ? `<div class="wr-cards">${d.cards}</div>` : '')
-      + (d.grid ? `<div class="wr-grid">${d.grid.map(([k, v]) => card(k, v)).join('')}</div>` : '');
+      + (d.grid ? `<div class="wr-grid">${d.grid.map(([k, v]) => card(esc(k), esc(v))).join('')}</div>` : '');
     void slideEl.offsetWidth; slideEl.classList.add('in');
+    const kids = [...slideEl.children].filter(c => c.getBoundingClientRect().height);
+    if (kids.length && Math.min(...kids.map(c => c.getBoundingClientRect().top)) < 60) slideEl.classList.add('wr-tight');
     hint.style.display = at === 0 ? '' : 'none';
   }
   function go(dir) {
@@ -2167,13 +2315,81 @@ document.querySelectorAll('[data-pip]').forEach(el => { el.innerHTML = pipSVG(el
     at = 0; wr.hidden = false; document.body.style.overflow = 'hidden'; render(); $('wr-close').focus();
   }
   function close() { wr.hidden = true; document.body.style.overflow = ''; $('wr-open').focus(); }
+  // Save the current slide as a 1080 x 1920 picture, drawn from what is on screen
+  async function saveImage() {
+    const btn = $('wr-save'); if (btn.disabled) return; btn.disabled = true; const label = btn.getAttribute('aria-label'); btn.setAttribute('aria-label', T.saving);
+    try {
+      const W = 1080, H = 1920, k = W / 390, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d'), cs = getComputedStyle(frame), sec = list[at].sec;
+      try { await Promise.all(['400 100px Fraunces', '400 40px Nunito', '700 40px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
+      g.fillStyle = cs.backgroundColor; g.fillRect(0, 0, W, H);
+      const tint = (a) => { g.globalAlpha = a; g.fillStyle = sec; };
+      tint(.3); g.beginPath(); g.arc(W * 0.83, H * 0.06 + W * 0.35, W * 0.35, 0, 7); g.fill();
+      tint(.18); g.beginPath(); g.arc(W * 0.03, H * 0.6, W * 0.19, 0, 7); g.fill(); g.globalAlpha = 1;
+      const text = (el) => el ? (getComputedStyle(el).textTransform === 'uppercase' ? el.textContent.toUpperCase() : el.textContent).trim() : '';
+      const font = (el, scale) => { const s = getComputedStyle(el); return `${s.fontWeight} ${parseFloat(s.fontSize) * (scale || k)}px ${s.fontFamily}`; };
+      const wrap = (str, maxW) => { const words = str.split(/\s+/), lines = []; let cur = ''; words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; };
+      const pad = 26 * k, maxW = W - pad * 2;
+      // Lay out from the bottom up, like the slide
+      const blocks = [];
+      const cardsEl = slideEl.querySelector('.wr-cards, .wr-grid');
+      if (cardsEl) {
+        const cards = [...cardsEl.querySelectorAll('.wr-card')], gap = 10 * k, colW = (maxW - gap) / 2; let rows = [], row = [];
+        cards.forEach(c => { const wide = c.classList.contains('wide'); if (wide) { if (row.length) { rows.push(row); row = []; } rows.push([c]); } else { row.push(c); if (row.length === 2) { rows.push(row); row = []; } } });
+        if (row.length) rows.push(row);
+        const lay = rows.map(r => { const items = r.map(c => { const wide = r.length === 1 && c.classList.contains('wide'), w = wide ? maxW : colW;
+            g.font = `400 ${13 * k}px Nunito`; const lab = wrap(text(c.querySelector('span')), w - 28 * k);
+            g.font = `400 ${22 * k}px Fraunces`; const val = text(c.querySelector('b')) ? wrap(text(c.querySelector('b')), w - 28 * k) : [];
+            g.font = `400 ${12.5 * k}px Nunito`; const sm = c.querySelector('small') ? wrap(text(c.querySelector('small')), w - 28 * k) : [];
+            return { w, lab, val, sm, h: 24 * k + lab.length * 17 * k + val.length * 27 * k + sm.length * 17 * k }; });
+          return { items, h: Math.max(...items.map(i => i.h)) }; });
+        blocks.push({ h: lay.reduce((s, r) => s + r.h + gap, -gap), draw: y => { lay.forEach(r => { let x = pad; r.items.forEach(it => {
+          g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.roundRect(x, y, it.w, r.h, 16 * k); g.fill();
+          let ty = y + 12 * k; g.textBaseline = 'top';
+          g.fillStyle = 'rgba(246,239,224,.75)'; g.font = `400 ${13 * k}px Nunito`; it.lab.forEach(t => { g.fillText(t, x + 14 * k, ty); ty += 17 * k; });
+          g.fillStyle = '#f6efe0'; g.font = `400 ${22 * k}px Fraunces`; ty += 3 * k; it.val.forEach(t => { g.fillText(t, x + 14 * k, ty); ty += 27 * k; });
+          g.fillStyle = 'rgba(246,239,224,.7)'; g.font = `400 ${12.5 * k}px Nunito`; it.sm.forEach(t => { g.fillText(t, x + 14 * k, ty); ty += 17 * k; });
+          x += it.w + gap; }); y += r.h + gap; }); } });
+      }
+      const addText = (el, colour, lh, alpha) => { if (!el || !text(el)) return; g.font = font(el); const lines = wrap(text(el), maxW), size = parseFloat(getComputedStyle(el).fontSize) * k;
+        blocks.push({ h: lines.length * size * lh, draw: y => { g.globalAlpha = alpha || 1; g.fillStyle = colour; g.font = font(el); g.textBaseline = 'top'; lines.forEach((t, i) => g.fillText(t, pad, y + i * size * lh)); g.globalAlpha = 1; } }); };
+      const col = el => el ? getComputedStyle(el).color : '#fff';
+      const line = slideEl.querySelector('.wr-line'), what = slideEl.querySelector('.wr-what'), big = slideEl.querySelector('.wr-big'), kick = slideEl.querySelector('.wr-kicker');
+      const ordered = [];
+      addText(kick, col(kick), 1.3); ordered.push(blocks.pop());
+      if (big) { addText(big, col(big), 1.0); ordered.push(blocks.pop()); }
+      addText(what, col(what), 1.15); ordered.push(blocks.pop());
+      addText(line, col(line), 1.45, .8); ordered.push(blocks.pop());
+      if (cardsEl) ordered.push(blocks.shift());
+      const gapY = 14 * k, total = ordered.filter(Boolean).reduce((s, b) => s + b.h + gapY, -gapY);
+      let y = H - 60 * k - total;
+      // Pip above the text
+      const pipSvg = slideEl.querySelector('.wr-pip svg');
+      if (pipSvg) { const vb = pipSvg.viewBox.baseVal, pw = Math.min(W * 0.62, 270 * k), ph = pw * vb.height / vb.width;
+        const img = new Image(); const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(pipSvg).replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}"`));
+        await new Promise(res => { img.onload = res; img.onerror = res; img.src = src; });
+        let sc = 1; const room = y - 6 * k - 290; if (room < ph) sc = Math.max(0, room / ph);
+        if (sc > 0.4) { try { g.drawImage(img, W - pw * sc - pad + 10 * k, y - ph * sc - 6 * k, pw * sc, ph * sc); } catch (e) {} } }
+      ordered.filter(Boolean).forEach(b => { b.draw(y); y += b.h + gapY; });
+      // Name, age and date along the top
+      g.textBaseline = 'top'; g.fillStyle = '#f6efe0'; g.font = `400 ${34 * k}px Fraunces`; g.fillText(S.name, pad, 40 * k);
+      g.globalAlpha = .75; g.font = `700 ${12 * k}px Nunito`; g.fillText(T.months(S.months).toUpperCase(), pad, 84 * k); g.globalAlpha = 1;
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      const file = new File([blob], `${(S.name || T.imgName).toLowerCase().replace(/[^a-z0-9\u00c0-\u017f]+/gi, '-')}-${T.imgName}-${at + 1}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: T.shareTitle }); } catch (e) {} }
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    } catch (e) { console.error(e); }
+    btn.disabled = false; btn.setAttribute('aria-label', label);
+  }
   $('wr-open').addEventListener('click', open);
   $('wr-close').addEventListener('click', close);
+  $('wr-save').addEventListener('click', saveImage);
   wr.querySelector('.wr-back').addEventListener('click', () => go(-1));
   wr.querySelector('.wr-next').addEventListener('click', () => go(1));
   wr.addEventListener('click', e => { if (e.target === wr) close(); });
   document.addEventListener('keydown', e => { if (wr.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') go(-1); });
 })();
 </script>
+<script>document.querySelectorAll('.lang-link').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('sas-lang', a.dataset.lang); } catch (e) {} }));</script>
 </body>
 </html>
